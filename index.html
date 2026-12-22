@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rescue Round prototype</title>
+<meta name="claude:search" content="Clickable mobile prototype of Rescue Round, a campus app where hostel students split discounted restaurant surplus bags and get one batched delivery to the hostel gate. Walk through surplus bags, a group Round, an AI pick, order tracking and a food saved summary. Looks like a Swiggy-style food delivery app in orange and navy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--o:#FC8019;--n:#282C3F;--p:#FFF6EE;--s1:#FFD2A4;--s2:#FFE3C7;--m:#5B5F70;--od:#B34700;--w:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--p);color:var(--n);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;min-width:44px}
+button:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative}
+.screen{display:none;padding:20px 18px 96px}
+.screen.on{display:block}
+.muted{color:var(--m)}
+h1{font-size:30px;line-height:1.1;margin:2px 0 0;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--o);color:var(--n);font-weight:800;display:grid;place-items:center;flex:none}
+.av.s{background:var(--s1)}
+.card{background:var(--w);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(40,44,63,.06)}
+.hero{background:var(--o);color:var(--n);border-radius:28px;padding:22px;margin-bottom:14px}
+.hero b{display:block;font-size:30px;line-height:1.1;font-weight:800;margin:6px 0 8px}
+.kick{font-weight:700;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{background:var(--s2);color:var(--od);font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px}
+.price{font-size:26px;font-weight:800}
+.price s{font-size:16px;color:var(--m);font-weight:600;margin-left:6px}
+.btn{border-radius:18px;padding:0 18px;font-weight:700}
+.dark{background:var(--n);color:var(--w)}
+.or{background:var(--o);color:var(--n);font-weight:800}
+.out{background:transparent;border:2px solid var(--o);color:var(--n)}
+.big{width:100%;min-height:56px;font-size:18px;border-radius:20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps div{background:var(--p);border-radius:16px;padding:10px;font-weight:700;font-size:14px}
+.steps i{display:block;font-style:normal;font-size:22px;font-weight:800;color:var(--od)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--w);display:none;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--s2)}
+nav.on{display:flex}
+nav button{background:none;font-weight:700;color:var(--m);padding:0 18px}
+nav button.cur{color:var(--od)}
+.back{width:44px;height:44px;border-radius:50%;background:var(--w);font-size:20px}
+.mem{display:flex;align-items:center;gap:12px;padding:6px 0}
+.mem .info{flex:1}
+.mem .info b{display:block}
+.pill{background:var(--n);color:var(--w);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px}
+.track{display:flex;align-items:center;margin:12px 0 6px}
+.track span{width:14px;height:14px;border-radius:50%;background:var(--s1);flex:none}
+.track em{flex:1;height:6px;background:var(--s1);border-radius:9px}
+.track .d{background:var(--o)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;color:var(--m);font-weight:600}
+.tl li::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--s1);flex:none;margin-top:2px}
+.tl li.done{color:var(--n)}
+.tl li.done::before{background:var(--o);border-color:var(--o)}
+.tl li.now{color:var(--n);font-weight:800}
+.tl li.now::before{border-color:var(--o)}
+.ink{background:var(--n);color:var(--w);border-radius:28px;padding:20px;margin-bottom:14px}
+.ink .kick{color:var(--s1)}
+.ink h2{color:var(--w)}
+.ink p{color:var(--s2);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--s1);background:var(--w);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+.chip.f{background:var(--o);border-color:var(--o)}
+.sv{background:var(--o);min-height:100vh}
+.sv .card{background:var(--p)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--p);border-radius:20px;padding:12px}
+.stats b{font-size:22px;display:block}
+.stats span{font-size:13px;color:var(--m)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--n);color:var(--w);padding:12px 18px;border-radius:14px;font-weight:700;display:none;z-index:9;max-width:90%}
+.toast.on{display:block}
+.note{font-size:13px;color:var(--m);text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="screen on" id="s-rescue" aria-label="Rescue">
+  <div class="top"><div><span class="muted">Hostel Block C</span><h1>Rescue Round</h1></div><div class="av" aria-label="Your profile, AK">AK</div></div>
+  <div class="hero"><span class="kick">Closing soon near you</span><b>3 surplus bags worth ₹1,240</b><span>Split them with your floor for less than ₹70 each.</span></div>
+  <div id="bags"></div>
+  <div class="card"><div class="muted" style="font-weight:700;margin-bottom:10px">How a Round works</div>
+    <div class="steps"><div><i>1</i>Start a Round</div><div><i>2</i>Pay your share</div><div><i>3</i>Pick up at the gate</div></div></div>
+  <div class="row" style="padding:4px 4px 0"><span><b>128</b> <span class="muted">students in Block C</span></span><span><b>14 kg</b> <span class="muted">rescued (est.)</span></span></div>
+</section>
+
+<section class="screen" id="s-round" aria-label="Round">
+  <div class="top" style="justify-content:flex-start;gap:12px"><button class="back" data-go="rescue" aria-label="Back to Rescue">←</button><h2 style="margin:0;font-size:22px">Round · Block C, Floor 2</h2></div>
+  <div class="card"><span class="kick" style="color:var(--od)">Your bag</span><h2 id="r-name" style="font-size:22px;margin:4px 0"></h2><div class="muted" id="r-sub"></div>
+    <button class="btn out big" id="b-ai" style="margin-top:12px;min-height:48px;font-size:16px">Get the AI pick for our group</button></div>
+  <div class="card"><div class="muted" style="font-weight:700;margin-bottom:6px">Members · split the bag</div><div id="mems"></div></div>
+  <div class="card"><div class="muted" style="font-weight:700">Delivery to one drop point</div>
+    <div class="track"><span class="d" style="background:var(--n)"></span><em class="d"></em><span class="d"></span><em></em><span></span></div>
+    <div class="row muted" style="font-weight:700;font-size:13px"><span>Restaurant</span><span>Rider pickup</span><span>Hostel gate</span></div>
+    <p class="muted" style="margin:10px 0 0">One rider covers all 3 shares in one trip. Each share is about ₹15 cheaper in delivery than solo orders (est.).</p></div>
+  <div class="ink"><div class="row"><span class="kick">Total bag price</span><b id="r-tot" style="font-size:22px"></b></div>
+    <div class="row" style="margin:6px 0 14px"><span class="kick">Each share</span><b id="r-sh" style="font-size:18px"></b></div>
+    <button class="btn or big" id="b-order">Place round order</button>
+    <p style="text-align:center;margin-top:10px;font-size:14px">Order goes ahead once one share is paid.</p></div>
+</section>
+
+<section class="screen" id="s-ai" aria-label="AI pick">
+  <div class="top" style="justify-content:flex-start;gap:12px"><button class="back" data-go="round" aria-label="Back to Round">←</button><h2 style="margin:0;font-size:22px">Best bag for your Round</h2></div>
+  <div class="ink"><span class="kick">AI pick · 3 people · ₹150 each max</span><h2 style="margin-top:8px">Biryani House bag fits your group best.</h2>
+    <p>Enough for 3 plates, pickup is before your 10:30 PM lab ends, and it’s the closest drop to the hostel gate.</p></div>
+  <div class="chips"><span class="chip f">Fits budget</span><span class="chip">Ready in 25 min</span><span class="chip">Veg option included</span></div>
+  <div class="card"><div class="row"><b style="font-size:18px">Biryani House · Surplus bag</b><span class="price" style="font-size:22px">₹149</span></div>
+    <p class="muted" style="margin:6px 0 12px">3 biryani portions and 1 raita. Value about ₹420.</p>
+    <button class="btn or big" id="b-add">Add to Round</button></div>
+  <div class="card"><div class="muted" style="font-weight:700;margin-bottom:8px">Other bags, ranked for your group</div>
+    <div class="row" style="padding:6px 0"><b>Chai Point Bakery · ₹89</b><span style="color:var(--od);font-weight:700">Too small</span></div>
+    <div class="row" style="padding:6px 0"><b>Pizza Corner · ₹199</b><span class="muted" style="font-weight:700">Over budget</span></div></div>
+  <p class="note">Picks use your Round size, budget and pickup window. Prices are examples.</p>
+</section>
+
+<section class="screen" id="s-track" aria-label="Order tracking">
+  <div class="top" style="margin-bottom:6px"><h2 style="margin:0">Round order placed</h2></div>
+  <p class="muted" style="margin:0 0 14px" id="t-id"></p>
+  <div class="card"><b id="t-bag"></b><div class="muted">Drop point · Hostel gate, Block C</div>
+    <ul class="tl" id="tl" aria-live="polite"></ul></div>
+  <div class="card"><div class="muted" style="font-weight:700">Who is picking up</div>
+    <div class="row" style="margin-top:8px"><span>You, Riya and Manav</span><span class="tag">1 rider · 1 trip</span></div></div>
+  <button class="btn dark big" id="b-saved" disabled>See what we saved</button>
+  <p class="note">Ordering and tracking run through a simulated Swiggy MCP connection in this demo.</p>
+</section>
+
+<section class="screen sv" id="s-saved" aria-label="Food saved">
+  <span class="kick">Round delivered</span>
+  <h2 id="v-h" style="font-size:32px;margin-top:6px"></h2>
+  <div class="card"><div class="row" style="padding:5px 0"><span class="muted" style="font-weight:700">Bag value</span><b id="v-val"></b></div>
+    <div class="row" style="padding:5px 0"><span class="muted" style="font-weight:700">Paid together</span><b id="v-paid"></b></div>
+    <div class="row" style="padding:10px 0 0;border-top:1px solid var(--s2)"><b style="color:var(--od)">Your share</b><b id="v-you" style="font-size:24px"></b></div></div>
+  <div class="stats"><div><b id="v-kg"></b><span>Food saved (est.)</span></div><div><b id="v-co"></b><span>CO₂ avoided (est.)</span></div><div><b>3</b><span>Rounds this month</span></div></div>
+  <div class="ink"><span class="kick">Batched drop · Hostel gate</span><h2 style="font-size:20px;margin-top:6px">3 of 3 students picked up at one stop. One rider, one trip.</h2></div>
+  <div class="card" style="background:var(--w)"><div class="muted" style="font-weight:700" id="v-rn"></div><b id="v-rev" style="font-size:19px"></b></div>
+  <button class="btn dark big" id="b-share" style="margin-bottom:10px">Share my impact</button>
+  <button class="btn out big" id="b-again" style="border-color:var(--n)">Start another Round</button>
+</section>
+
+<nav id="nav"><button class="cur" data-nav="rescue">Rescue</button><button data-nav="rounds">Rounds</button><button data-nav="profile">Profile</button></nav>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+// Demo data. Prices are examples.
+var BAGS=[
+ {id:"biryani",name:"Biryani House",full:"Biryani House surplus bag",tag:"Veg + Non-veg",by:"10:30 PM",km:"0.6",price:149,val:420,kg:0.8},
+ {id:"chai",name:"Chai Point Bakery",full:"Chai Point Bakery surplus bag",tag:"Snacks",by:"11:00 PM",km:"0.9",price:89,val:260,kg:0.5},
+ {id:"pizza",name:"Pizza Corner",full:"Pizza Corner surplus bag",tag:"Pizza",by:"10:45 PM",km:"1.1",price:199,val:560,kg:1.0}
+];
+var state={bag:BAGS[0],paid:[true,false,false],timer:null};
+function $(i){return document.getElementById(i)}
+function rs(n){return "₹"+n.toLocaleString("en-IN")}
+function shares(p){var b=Math.round(p/3);return [b,b,p-2*b]}
+function show(n){
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
+  $("s-"+n).classList.add("on");
+  $("nav").classList.toggle("on",n==="rescue");
+  window.scrollTo(0,0);
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2200)}
+
+// Simulated Swiggy MCP adapter. Replace the bodies with real MCP tool calls.
+var swiggyMCP={
+  placeOrder:function(round){return Promise.resolve({orderId:"RR-"+(48210+Math.floor(Math.random()*90)),bag:round.bag.full,dropPoint:"Hostel gate, Block C"})},
+  trackOrder:function(id,onStatus){
+    var steps=["Order confirmed","Restaurant is packing the bag","Rider picked up the bag","Arrived at the hostel gate"],i=0;
+    onStatus(i);
+    state.timer=setInterval(function(){i++;onStatus(i);if(i>=steps.length-1)clearInterval(state.timer)},1600);
+  }
+};
+var STEPS=["Order confirmed","Restaurant is packing the bag","Rider picked up the bag","Arrived at the hostel gate"];
+
+function renderBags(){
+  $("bags").innerHTML=BAGS.map(function(b){return '<div class="card"><div class="row"><div><b style="font-size:19px">'+b.name+'</b><div class="muted">Pickup by '+b.by+' · '+b.km+' km</div></div><span class="tag">'+b.tag+'</span></div>'+
+   '<div class="row" style="margin-top:14px"><span class="price">'+rs(b.price)+'<s>'+rs(b.val)+'</s></span><button class="btn dark" data-start="'+b.id+'" aria-label="Start a Round with '+b.name+'">Start a Round</button></div></div>'}).join("");
+}
+function renderRound(){
+  var b=state.bag,sh=shares(b.price),names=["You","Riya","Manav"],ini=["AK","RS","MD"];
+  $("r-name").textContent=b.full;$("r-sub").textContent="Pickup by "+b.by+" · Drop at hostel gate";
+  $("r-tot").textContent=rs(b.price);$("r-sh").textContent=sh.map(rs).join(" · ");
+  $("mems").innerHTML=names.map(function(n,i){
+    var act=state.paid[i]?'<span class="pill">Paid</span>':'<button class="btn or" data-pay="'+i+'" aria-label="Pay '+rs(sh[i])+' for '+n+'">Pay '+rs(sh[i])+'</button>';
+    return '<div class="mem"><div class="av '+(i?'s':'')+'">'+ini[i]+'</div><div class="info"><b>'+n+'</b><span class="muted">'+(i===2&&!state.paid[2]?'Invited · pays ':'Pays ')+rs(sh[i])+'</span></div>'+act+'</div>'}).join("");
+  var any=state.paid.some(Boolean);$("b-order").disabled=!any;
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.start){state.bag=BAGS.filter(function(x){return x.id===t.dataset.start})[0];state.paid=[true,false,false];renderRound();show("round");return}
+  if(t.dataset.pay){state.paid[+t.dataset.pay]=true;renderRound();toast("Share paid");return}
+  if(t.dataset.go){show(t.dataset.go);return}
+  if(t.dataset.nav){if(t.dataset.nav!=="rescue")toast("Not part of this demo");return}
+});
+$("b-ai").onclick=function(){show("ai")};
+$("b-add").onclick=function(){state.bag=BAGS[0];state.paid=state.paid.slice();renderRound();show("round");toast("Biryani House bag added to your Round")};
+$("b-order").onclick=function(){
+  var btn=$("b-order");btn.disabled=true;btn.textContent="Placing order…";
+  swiggyMCP.placeOrder(state).then(function(o){
+    btn.textContent="Place round order";
+    $("t-id").textContent="Order "+o.orderId;$("t-bag").textContent=o.bag;
+    $("b-saved").disabled=true;show("track");
+    swiggyMCP.trackOrder(o.orderId,function(i){
+      $("tl").innerHTML=STEPS.map(function(s,k){return '<li class="'+(k<i?"done":k===i?(i===STEPS.length-1?"done":"now"):"")+'">'+s+'</li>'}).join("");
+      if(i>=STEPS.length-1)$("b-saved").disabled=false;
+    });
+  });
+};
+$("b-saved").onclick=function(){
+  var b=state.bag,each=Math.round((b.val-b.price)/3);
+  $("v-h").textContent="You saved "+b.kg.toFixed(1)+" kg of food and "+rs(each)+" each";
+  $("v-val").textContent=rs(b.val);$("v-paid").textContent=rs(b.price);$("v-you").textContent=rs(shares(b.price)[0]);
+  $("v-kg").textContent=b.kg.toFixed(1)+" kg";$("v-co").textContent=(b.kg*2.6).toFixed(1)+" kg";
+  $("v-rn").textContent="For "+b.name;$("v-rev").textContent=rs(b.price)+" earned from food that would have been thrown away.";
+  show("saved");
+};
+$("b-share").onclick=function(){toast("Impact card copied (demo)")};
+$("b-again").onclick=function(){clearInterval(state.timer);state.bag=BAGS[0];state.paid=[true,false,false];show("rescue")};
+renderBags();renderRound();
+</script>
+</body>
+</html>
